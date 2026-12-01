@@ -6,13 +6,12 @@ import plotly.express as px
 def procurarBase():
     
     pasta_raiz = Path(__file__).resolve().parent
-    arquivo_base = (pasta_raiz / "basesAva" / f"report_1794308471.xlsx")
+    arquivo_base = (pasta_raiz / "basesAva" / f"base_tec.xlsx")
     
     base = pd.read_excel(arquivo_base, dtype={"categoria": str})
     return base
 
-def acessoAva():
-
+def acessoAva(base = procurarBase()):
     # =========================================================
     # CSS
     # =========================================================
@@ -205,9 +204,6 @@ def acessoAva():
     # =========================================================
     # BASE
     # =========================================================
-
-    base = procurarBase()
-
     if "mes_disciplina" not in base.columns:
         base['mes_disciplina'] = ""
         
